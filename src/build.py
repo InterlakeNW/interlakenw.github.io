@@ -145,7 +145,7 @@ def page(file, title, desc, body, current=None, schema=None, crumbs=None, og_img
 <link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261207n">
+<link rel="stylesheet" href="css/styles.css?v=20261207q">
 {ld}
 </head>
 <body>
@@ -202,7 +202,7 @@ def build_home():
          "Rebuilding after water, fire and mold damage — from drywall and flooring to full kitchen and bath rebuilds."),
     ]
     c = "".join(f'<article class="card reveal"><a href="{h}" tabindex="-1" aria-hidden="true">{pic(img, alt, "(max-width:900px) 100vw, 33vw", w=800, h=600)}</a><div class="card-body"><h3><a href="{h}" style="color:inherit;text-decoration:none">{t}</a></h3><p>{d}</p><a class="card-link" href="{h}">Learn more<span class="hidden"> about {t}</span></a></div></article>' for h, img, alt, t, d in cards)
-    body = f"""<section class="hero"><picture>{pic("kitchen-remodel", "Finished open-concept kitchen remodel by Interlake Construction", eager=True)}</picture>
+    body = f"""<section class="hero"><picture>{pic("kitchen-slab-backsplash-hero", "Kitchen remodel by Interlake Construction with stone slab backsplash, stainless hood and large island", eager=True, cls="hero-kitchen", w=1080, h=1918)}</picture>
 <div class="container">
   <span class="eyebrow">Puget Sound General Contractor</span>
   <h1>Transforming Spaces, Restoring Confidence</h1>
