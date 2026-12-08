@@ -145,7 +145,7 @@ def page(file, title, desc, body, current=None, schema=None, crumbs=None, og_img
 <link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261207l">
+<link rel="stylesheet" href="css/styles.css?v=20261207m">
 {ld}
 </head>
 <body>
@@ -197,7 +197,7 @@ def build_home():
         ("residential.html", "kitchen-remodel", "Modern kitchen remodel with island and gas range", "Residential Remodeling",
          "Kitchens, bathrooms, whole-home remodels, additions and ADU/DADU builds — done right the first time."),
         ("commercial.html", "fitness-studio-tenant-improvement", "Fitness studio tenant improvement with LED lighting", "Commercial & Tenant Improvements",
-         "Tenant improvements, office build-outs, storefronts and ADA upgrades that keep your business on schedule."),
+         "Tenant improvements, office build-outs and property-management work — a Greystar preferred vendor."),
         ("restoration.html", "water-damage-demolition", "Water-damaged room opened up for reconstruction", "Restoration & Reconstruction",
          "Rebuilding after water, fire and mold damage — from drywall and flooring to full kitchen and bath rebuilds."),
     ]
@@ -272,14 +272,14 @@ def build_services():
          "Full-service general contractor: home remodels, ADUs, commercial tenant improvements and water, fire & mold damage reconstruction across the Puget Sound.",
          body, crumbs=crumbs)
 
-def service_page(file, h1, sub, hero, title, desc, intro, sections, faqs, gallery, name):
+def service_page(file, h1, sub, hero, title, desc, intro, sections, faqs, gallery, name, callout=""):
     s = ""
     for t, d, items in sections:
         li = "".join(f"<li>{x}</li>" for x in items)
         s += f'<div class="value reveal"><h3>{t}</h3><p>{d}</p><ul class="checklist">{li}</ul></div>'
     g = "".join(f'<figure class="reveal">{pic(i, a, "(max-width:600px) 100vw, 33vw", w=800, h=600)}<figcaption>{c}</figcaption></figure>' for i, a, c in gallery)
     fq, fschema = faq_html(faqs)
-    body = page_hero(h1, sub, hero, [("Home", "index.html"), ("Services", "services.html"), (name, "")]) + f"""
+    body = page_hero(h1, sub, hero, [("Home", "index.html"), ("Services", "services.html"), (name, "")]) + callout + f"""
 <section class="section"><div class="container">
 <div class="center"><p class="lead">{intro}</p></div>
 <div class="grid grid-3" style="margin-top:2.5rem">{s}</div></div></section>
@@ -324,7 +324,10 @@ def build_commercial():
          ("Do you handle ADA upgrades?", "Yes, including ramps, accessible restrooms and other accessibility improvements.")],
         [("fitness-studio-tenant-improvement", "Fitness studio TI", "Fitness studio build-out"), ("commercial-storefront-buildout", "Storefront build-out", "Storefront build-out"),
          ("office-stone-feature-wall", "Office stone feature wall", "Office feature wall"), ("multifamily-building", "Multifamily building", "Multifamily"),
-         ("multifamily-framing", "Multifamily framing", "Framing & sheathing")], "Commercial")
+         ("multifamily-framing", "Multifamily framing", "Framing & sheathing")], "Commercial",
+        callout=f'<section class="vendor-band"><div class="container"><div><span class="eyebrow">Preferred vendor</span>'
+                f'<h2>A Greystar preferred vendor</h2><p>Approved to work on Greystar-managed properties — tenant improvements, repairs and reconstruction for property managers who need it done right and on schedule.</p></div>'
+                f'<a class="btn btn--primary" href="contact.html">Request a Bid</a></div></section>')
 
 def build_restoration():
     service_page("restoration.html", "Water, Fire & Mold Damage Reconstruction",

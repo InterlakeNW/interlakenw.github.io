@@ -204,3 +204,9 @@ p{margin:0 0 1em;text-wrap:pretty}
 .deco-holly{position:absolute;top:0;right:12px;width:150px;z-index:70;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
 .deco-holly svg{width:100%;height:auto;display:block}
 @media (max-width:600px){.deco-holly{width:90px;right:4px}.deco-hat{width:42px;top:-21px;left:9px}}
+
+.vendor-band{background:var(--ink);color:#fff;padding:2.5rem 0}
+.vendor-band .container{display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.vendor-band h2{color:#fff;margin:.25rem 0 .5rem}
+.vendor-band p{color:#ddd;margin:0;text-wrap:pretty}
+.vendor-band .container>div{flex:1 1 32rem}
