@@ -5,6 +5,15 @@ import json, os, datetime
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs")
 LIVE_URL = "https://www.interlakenw.com"  # where the site is served now; change to SITE after domain switch
+
+# Google Tag Manager (analytics). Container set up in tagmanager.google.com.
+GTM_ID = "GTM-P7P3PG32"
+GTM_HEAD = ("<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});"
+            "var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;"
+            "j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);"
+            "})(window,document,'script','dataLayer','" + GTM_ID + "');</script>")
+GTM_BODY = ('<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=' + GTM_ID +
+            '" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>')
 WEB3FORMS_KEY = "9a5e8652-03c0-4c27-9bf8-6eed6fa8b5c8"  # Web3Forms access key (public-safe). Submissions email office@interlakenw.com
 SITE = "https://www.interlakenw.com"
 BIZ = {
@@ -123,6 +132,7 @@ def page(file, title, desc, body, current=None, schema=None, crumbs=None, og_img
 <html lang="en">
 <head>
 <meta charset="utf-8">
+{GTM_HEAD}
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
@@ -141,6 +151,7 @@ def page(file, title, desc, body, current=None, schema=None, crumbs=None, og_img
 {ld}
 </head>
 <body>
+{GTM_BODY}
 {header(current or file)}
 <main id="main">
 {body}
