@@ -97,7 +97,7 @@ def footer():
 </div></footer>
 <div class="call-bar"><a href="tel:{BIZ['tel']}">Call Now</a><a href="contact.html">Free Estimate</a></div>
 <script src="js/main.js" defer></script>
-<script src="js/holidays.js?v=20261207f" defer></script>"""
+<script src="js/holidays.js?v=20261207g" defer></script>"""
 
 def org_schema():
     return {
@@ -145,7 +145,7 @@ def page(file, title, desc, body, current=None, schema=None, crumbs=None, og_img
 <link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261207f">
+<link rel="stylesheet" href="css/styles.css?v=20261207g">
 {ld}
 </head>
 <body>

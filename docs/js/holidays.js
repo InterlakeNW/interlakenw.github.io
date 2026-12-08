@@ -2,7 +2,7 @@
 // (visitor's local date) — no publishing needed.
 // Dates: fixed start/end "MM-DD", or a rule like {nth: 4, weekday: 4, month: 11} (4th Thursday of Nov)
 // or {last: 1, month: 5} (last Monday of May), with "before"/"after" days around it.
-// decor: 'santa' = Santa hat on the logo + bow in the top corner.
+// decor: 'santa' = Santa hat on the logo + holly sprig in the top-right corner.
 //        'badge' = small icon tucked on the corner of the logo (icon: emoji). label = hover text.
 (function () {
   const EVENTS = [
@@ -42,18 +42,16 @@
       '<path d="M40 18 C46 14 54 16 58 22" fill="none" stroke="#9e0b22" stroke-width="2" opacity=".5"/>' +
       '<rect x="3" y="36" width="36" height="11" rx="5.5" fill="#fff" stroke="#e4e4e4"/>' +
       '<circle cx="57" cy="24" r="6" fill="#fff" stroke="#e4e4e4"/></svg>'));
-    document.body.appendChild(el('deco-bow',
-      '<svg viewBox="0 0 140 140" width="140" height="140">' +
-      '<path d="M34 0 H62 L140 78 V106 Z" fill="#c8102e"/>' +
-      '<path d="M44 0 H50 L140 90 V96 Z" fill="#ffffff" opacity=".22"/>' +
-      '<g transform="translate(88 52) rotate(45)">' +
-      '<path d="M0 0 C-10 -30 -46 -34 -44 -8 C-42 12 -14 8 0 0 Z" fill="#d7181f"/>' +
-      '<path d="M0 0 C10 -30 46 -34 44 -8 C42 12 14 8 0 0 Z" fill="#d7181f"/>' +
-      '<path d="M-6 -4 C-14 -20 -34 -24 -36 -10" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>' +
-      '<path d="M6 -4 C14 -20 34 -24 36 -10" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>' +
-      '<path d="M-3 4 L-22 40 L-14 37 L-10 46 L4 6 Z" fill="#a50f1d"/>' +
-      '<path d="M3 4 L22 40 L14 37 L10 46 L-4 6 Z" fill="#b01218"/>' +
-      '<ellipse rx="9" ry="8" fill="#b01218"/><ellipse rx="5" ry="4" cy="-1" fill="#d7181f"/></g></svg>'));
+    document.body.appendChild(el('deco-holly',
+      '<svg viewBox="0 0 100 80" width="100" height="80">' +
+      '<g transform="translate(52 34)">' +
+      '<path d="M0 0 C6 -4 10 -10 12 -18 C15 -15 19 -15 22 -17 C21 -12 23 -8 27 -6 C23 -3 22 1 23 5 C19 3 15 4 12 7 C11 2 7 -1 0 0 Z" fill="#1f6b3a" transform="rotate(-150) scale(1.5)"/>' +
+      '<path d="M0 0 C6 -4 10 -10 12 -18 C15 -15 19 -15 22 -17 C21 -12 23 -8 27 -6 C23 -3 22 1 23 5 C19 3 15 4 12 7 C11 2 7 -1 0 0 Z" fill="#2e8b4e" transform="rotate(-20) scale(1.5)"/>' +
+      '<path d="M0 0 C6 -4 10 -10 12 -18 C15 -15 19 -15 22 -17 C21 -12 23 -8 27 -6 C23 -3 22 1 23 5 C19 3 15 4 12 7 C11 2 7 -1 0 0 Z" fill="#24733f" transform="rotate(85) scale(1.35)"/>' +
+      '<path d="M0 0 L-30 -16 M0 0 L36 -14 M0 0 L4 34" stroke="#174f2b" stroke-width="1.2" opacity=".6" transform="scale(.9)"/>' +
+      '<circle cx="-6" cy="3" r="6" fill="#c8102e"/><circle cx="5" cy="5" r="6" fill="#d7181f"/><circle cx="0" cy="-5" r="6" fill="#b01218"/>' +
+      '<circle cx="-8" cy="1" r="1.8" fill="#fff" opacity=".7"/><circle cx="3" cy="3" r="1.8" fill="#fff" opacity=".7"/><circle cx="-2" cy="-7" r="1.8" fill="#fff" opacity=".7"/>' +
+      '</g></svg>'));
   } else if (brand && ev.icon) {
     const b = el('deco-badge', ''); b.textContent = ev.icon; brand.appendChild(b);
   }
