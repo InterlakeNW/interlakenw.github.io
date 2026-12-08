@@ -38,19 +38,24 @@
 
   if (ev.decor === 'santa') {
     if (brand) brand.appendChild(el('deco-hat',
-      '<svg viewBox="0 0 64 52" width="64" height="52"><path d="M8 40 C14 18 30 4 48 6 C56 7 60 14 58 22 C54 16 46 14 40 18 C34 24 32 32 34 40 Z" fill="#c8102e"/>' +
-      '<path d="M40 18 C46 14 54 16 58 22" fill="none" stroke="#9e0b22" stroke-width="2" opacity=".5"/>' +
-      '<rect x="3" y="36" width="36" height="11" rx="5.5" fill="#fff" stroke="#e4e4e4"/>' +
-      '<circle cx="57" cy="24" r="6" fill="#fff" stroke="#e4e4e4"/></svg>'));
+      '<svg viewBox="0 0 84 66" width="84" height="66"><defs>' +
+      '<linearGradient id="hr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef3340"/><stop offset=".6" stop-color="#c8102e"/><stop offset="1" stop-color="#8e0c1c"/></linearGradient>' +
+      '<radialGradient id="fw" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dcdfe3"/></radialGradient></defs>' +
+      '<path d="M8 48 C10 28 24 10 46 7 C62 5 73 13 72 30 C66 23 57 21 51 27 C46 33 46 41 49 48 Z" fill="url(#hr)"/>' +
+      '<path d="M20 40 C24 26 34 16 46 12" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="3" stroke-linecap="round"/>' +
+      '<g fill="url(#fw)"><rect x="2" y="42" width="54" height="15" rx="7.5"/>' +
+      '<circle cx="8" cy="44" r="5"/><circle cx="17" cy="42.5" r="5"/><circle cx="27" cy="42" r="5"/><circle cx="37" cy="42.5" r="5"/><circle cx="47" cy="43" r="5"/>' +
+      '<circle cx="8" cy="55" r="5"/><circle cx="18" cy="56.5" r="5"/><circle cx="29" cy="57" r="5"/><circle cx="40" cy="56.5" r="5"/><circle cx="50" cy="55" r="5"/>' +
+      '<circle cx="73" cy="32" r="8"/><circle cx="68" cy="29" r="5"/><circle cx="77" cy="28" r="5"/><circle cx="75" cy="37" r="5"/></g></svg>'));
     document.body.appendChild(el('deco-holly',
-      '<svg viewBox="0 0 100 80" width="100" height="80">' +
-      '<g transform="translate(52 34)">' +
-      '<path d="M0 0 C6 -4 10 -10 12 -18 C15 -15 19 -15 22 -17 C21 -12 23 -8 27 -6 C23 -3 22 1 23 5 C19 3 15 4 12 7 C11 2 7 -1 0 0 Z" fill="#1f6b3a" transform="rotate(-150) scale(1.5)"/>' +
-      '<path d="M0 0 C6 -4 10 -10 12 -18 C15 -15 19 -15 22 -17 C21 -12 23 -8 27 -6 C23 -3 22 1 23 5 C19 3 15 4 12 7 C11 2 7 -1 0 0 Z" fill="#2e8b4e" transform="rotate(-20) scale(1.5)"/>' +
-      '<path d="M0 0 C6 -4 10 -10 12 -18 C15 -15 19 -15 22 -17 C21 -12 23 -8 27 -6 C23 -3 22 1 23 5 C19 3 15 4 12 7 C11 2 7 -1 0 0 Z" fill="#24733f" transform="rotate(85) scale(1.35)"/>' +
-      '<path d="M0 0 L-30 -16 M0 0 L36 -14 M0 0 L4 34" stroke="#174f2b" stroke-width="1.2" opacity=".6" transform="scale(.9)"/>' +
-      '<circle cx="-6" cy="3" r="6" fill="#c8102e"/><circle cx="5" cy="5" r="6" fill="#d7181f"/><circle cx="0" cy="-5" r="6" fill="#b01218"/>' +
-      '<circle cx="-8" cy="1" r="1.8" fill="#fff" opacity=".7"/><circle cx="3" cy="3" r="1.8" fill="#fff" opacity=".7"/><circle cx="-2" cy="-7" r="1.8" fill="#fff" opacity=".7"/>' +
+      '<svg viewBox="0 0 110 90" width="110" height="90"><defs>' +
+      '<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3aa15f"/><stop offset="1" stop-color="#14532d"/></linearGradient>' +
+      '<radialGradient id="bry" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#ff5a5f"/><stop offset=".55" stop-color="#d7181f"/><stop offset="1" stop-color="#8e0c1c"/></radialGradient></defs>' +
+      '<g transform="translate(56 38)">' +
+      '<g transform="rotate(-150) scale(1.7)"><path d="M0 0 C6 -4 10 -10 12 -18 C15 -15 19 -15 22 -17 C21 -12 23 -8 27 -6 C23 -3 22 1 23 5 C19 3 15 4 12 7 C11 2 7 -1 0 0 Z" fill="url(#lf)"/><path d="M1 0 C8 -3 15 -6 24 -6" stroke="#0f3f22" stroke-width=".8" fill="none" opacity=".7"/></g>' +
+      '<g transform="rotate(-20) scale(1.7)"><path d="M0 0 C6 -4 10 -10 12 -18 C15 -15 19 -15 22 -17 C21 -12 23 -8 27 -6 C23 -3 22 1 23 5 C19 3 15 4 12 7 C11 2 7 -1 0 0 Z" fill="url(#lf)"/><path d="M1 0 C8 -3 15 -6 24 -6" stroke="#0f3f22" stroke-width=".8" fill="none" opacity=".7"/></g>' +
+      '<g transform="rotate(85) scale(1.5)"><path d="M0 0 C6 -4 10 -10 12 -18 C15 -15 19 -15 22 -17 C21 -12 23 -8 27 -6 C23 -3 22 1 23 5 C19 3 15 4 12 7 C11 2 7 -1 0 0 Z" fill="url(#lf)"/><path d="M1 0 C8 -3 15 -6 24 -6" stroke="#0f3f22" stroke-width=".8" fill="none" opacity=".7"/></g>' +
+      '<circle cx="-7" cy="3" r="7" fill="url(#bry)"/><circle cx="6" cy="5" r="7" fill="url(#bry)"/><circle cx="0" cy="-6" r="7" fill="url(#bry)"/>' +
       '</g></svg>'));
   } else if (brand && ev.icon) {
     const b = el('deco-badge', ''); b.textContent = ev.icon; brand.appendChild(b);
