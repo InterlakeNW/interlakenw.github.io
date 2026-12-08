@@ -96,7 +96,7 @@ def footer():
   <div class="footer-bottom"><span class="nowrap">© <span id="yr">{datetime.date.today().year}</span> {BIZ['name']}</span><span class="nowrap">Licensed, bonded &amp; insured in WA</span></div>
 </div></footer>
 <div class="call-bar"><a href="tel:{BIZ['tel']}">Call Now</a><a href="contact.html">Free Estimate</a></div>
-<script src="js/main.js" defer></script>
+<script src="js/main.js?v=20261207n" defer></script>
 <script src="js/holidays.js?v=20261207l" defer></script>"""
 
 def org_schema():
@@ -145,7 +145,7 @@ def page(file, title, desc, body, current=None, schema=None, crumbs=None, og_img
 <link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261207m">
+<link rel="stylesheet" href="css/styles.css?v=20261207n">
 {ld}
 </head>
 <body>

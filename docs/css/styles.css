@@ -60,7 +60,8 @@ p{margin:0 0 1em;text-wrap:pretty}
 .nav-toggle span{display:block;width:26px;height:3px;background:var(--ink);margin:5px 0;border-radius:2px;transition:.2s}
 @media (max-width:900px){
   .nav-toggle{display:block}
-  .nav{position:fixed;inset:76px 0 0 0;background:#fff;padding:1rem 1.25rem 2rem;overflow:auto;opacity:0;transform:translateY(-8px);visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
+  .site-header{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff}
+  .nav{position:fixed;inset:var(--nav-top,76px) 0 0 0;background:#fff;padding:1rem 1.25rem 2rem;overflow:auto;opacity:0;transform:translateY(-8px);visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
   .nav.open{opacity:1;transform:none;visibility:visible}
   .nav ul{flex-direction:column;align-items:stretch}
   .nav a{padding:.9rem .5rem;font-size:1.15rem;border-bottom:1px solid var(--line)}

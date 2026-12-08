@@ -1,6 +1,8 @@
 // Mobile nav
 const t = document.querySelector('.nav-toggle'), n = document.getElementById('nav');
 if (t && n) t.addEventListener('click', () => {
+  const h = document.querySelector('.site-header');
+  if (h) n.style.setProperty('--nav-top', Math.round(h.getBoundingClientRect().bottom) + 'px');
   const open = n.classList.toggle('open');
   t.setAttribute('aria-expanded', open);
   document.body.style.overflow = open ? 'hidden' : '';
