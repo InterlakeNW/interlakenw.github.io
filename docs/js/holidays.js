@@ -5,7 +5,7 @@
 (function () {
   const EVENTS = [
     { id: 'holidays', start: '12-01', end: '12-31', theme: 'festive', icon: '\u2744\ufe0f',
-      text: 'Happy holidays from all of us at Interlake Construction! Planning a project for the new year? We’re booking now.' },
+      text: 'Happy Holidays from all of us at Interlake Construction! Wishing you a warm and joyful season.' },
     { id: 'newyear', start: '01-01', end: '01-07', theme: 'festive', icon: '\ud83c\udf89',
       text: 'Happy New Year from Interlake Construction! Start your 2026 project with a free estimate.' },
     { id: 'memorial', date: { last: 1, month: 5 }, before: 4, after: 0, theme: 'patriotic', icon: '\ud83c\uddfa\ud83c\uddf8',
