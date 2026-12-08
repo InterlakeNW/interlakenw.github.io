@@ -43,10 +43,10 @@
       '<radialGradient id="fw" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dcdfe3"/></radialGradient></defs>' +
       '<path d="M8 48 C10 28 24 10 46 7 C62 5 73 13 72 30 C66 23 57 21 51 27 C46 33 46 41 49 48 Z" fill="url(#hr)"/>' +
       '<path d="M20 40 C24 26 34 16 46 12" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="3" stroke-linecap="round"/>' +
-      '<g fill="url(#fw)"><rect x="2" y="42" width="54" height="15" rx="7.5"/>' +
-      '<circle cx="8" cy="44" r="5"/><circle cx="17" cy="42.5" r="5"/><circle cx="27" cy="42" r="5"/><circle cx="37" cy="42.5" r="5"/><circle cx="47" cy="43" r="5"/>' +
-      '<circle cx="8" cy="55" r="5"/><circle cx="18" cy="56.5" r="5"/><circle cx="29" cy="57" r="5"/><circle cx="40" cy="56.5" r="5"/><circle cx="50" cy="55" r="5"/>' +
-      '<circle cx="73" cy="32" r="8"/><circle cx="68" cy="29" r="5"/><circle cx="77" cy="28" r="5"/><circle cx="75" cy="37" r="5"/></g></svg>'));
+      '<g fill="url(#fw)"><rect x="2" y="41" width="54" height="17" rx="8.5" stroke="#e6e8eb" stroke-width=".8"/>' +
+      '<circle cx="73" cy="31" r="8.5" stroke="#e6e8eb" stroke-width=".8"/></g>' +
+      '<path d="M8 46 Q29 43 50 46" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".9"/>' +
+      '<circle cx="70" cy="28" r="2.5" fill="#fff"/></g></svg>'));
     document.body.appendChild(el('deco-holly',
       '<svg viewBox="0 0 110 90" width="110" height="90"><defs>' +
       '<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3aa15f"/><stop offset="1" stop-color="#14532d"/></linearGradient>' +
