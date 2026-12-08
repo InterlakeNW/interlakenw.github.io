@@ -305,7 +305,8 @@ def build_residential():
          ("Do you handle permits?", "Yes. We manage permitting and inspections with your city or county as part of the project."),
          ("Do you build ADUs and DADUs?", "Yes — we build attached and detached accessory dwelling units, from foundation and framing through finishes."),
          ("Are estimates free?", "Yes. Contact us for a free, no-obligation estimate.")],
-        [("kitchen-remodel", "Kitchen remodel", "Open-concept kitchen"), ("modern-staircase", "Modern staircase", "Custom staircase"),
+        [("kitchen-remodel", "Kitchen remodel", "Open-concept kitchen"),
+         ("kitchen-remodel-quartzite-island", "Kitchen remodel with quartzite slab backsplash, stainless range hood and large island", "Kitchen with slab backsplash"), ("modern-staircase", "Modern staircase", "Custom staircase"),
          ("home-addition-exterior", "Home exterior renovation", "Exterior renovation"), ("deck-home-renovation", "Deck and home renovation", "Deck & renovation"),
          ("exterior-siding-renovation", "Exterior re-siding project", "Re-siding in progress")], "Residential")
 
