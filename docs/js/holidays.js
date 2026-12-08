@@ -5,6 +5,8 @@
 // decor: 'santa' = Santa hat on the logo + holly sprig in the top-right corner.
 //        'badge' = small icon tucked on the corner of the logo (icon: emoji). label = hover text.
 (function () {
+  const ENABLED = false; // Turned off 2026-12-07 at Steve's request until he picks better designs.
+  if (!ENABLED) return;
   const EVENTS = [
     { id: 'holidays', start: '12-01', end: '12-31', decor: 'santa', label: 'Happy Holidays from Interlake Construction!' },
     { id: 'newyear', start: '01-01', end: '01-07', decor: 'badge', icon: '🎉', label: 'Happy New Year from Interlake Construction!' },
