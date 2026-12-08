@@ -1,23 +1,18 @@
-// Holiday & event banner. Shows automatically between each entry's start and end dates
-// (visitor's local date). theme: festive (green) | patriotic (navy) | autumn (rust); icon: emoji. To change wording or add an event, edit the list below.
-// Dates: fixed "MM-DD", or a rule like {nth: 4, weekday: 4, month: 11} (4th Thursday of Nov)
-// or {last: 1, month: 5} (last Monday of May). "before"/"after" = days shown around the date.
+// Subtle seasonal decorations. Each entry turns on automatically between its dates
+// (visitor's local date) — no publishing needed.
+// Dates: fixed start/end "MM-DD", or a rule like {nth: 4, weekday: 4, month: 11} (4th Thursday of Nov)
+// or {last: 1, month: 5} (last Monday of May), with "before"/"after" days around it.
+// decor: 'santa' = Santa hat on the logo + bow in the top corner.
+//        'badge' = small icon tucked on the corner of the logo (icon: emoji). label = hover text.
 (function () {
   const EVENTS = [
-    { id: 'holidays', start: '12-01', end: '12-31', theme: 'festive', icon: '\u2744\ufe0f',
-      text: 'Happy Holidays from all of us at Interlake Construction! Wishing you a warm and joyful season.' },
-    { id: 'newyear', start: '01-01', end: '01-07', theme: 'festive', icon: '\ud83c\udf89',
-      text: 'Happy New Year from Interlake Construction! Start your 2026 project with a free estimate.' },
-    { id: 'memorial', date: { last: 1, month: 5 }, before: 4, after: 0, theme: 'patriotic', icon: '\ud83c\uddfa\ud83c\uddf8',
-      text: 'This Memorial Day, we honor those who gave their lives in service to our country.' },
-    { id: 'july4', start: '07-01', end: '07-04', theme: 'patriotic', icon: '\ud83c\udf86',
-      text: 'Happy Independence Day from the Interlake Construction team!' },
-    { id: 'labor', date: { nth: 1, weekday: 1, month: 9 }, before: 4, after: 0, theme: 'patriotic', icon: '\ud83d\udee0\ufe0f',
-      text: 'Happy Labor Day! Thank you to the hardworking crews and trades who build our communities.' },
-    { id: 'veterans', start: '11-08', end: '11-11', theme: 'patriotic', icon: '\ud83c\uddfa\ud83c\uddf8',
-      text: 'Thank you to all who have served. Happy Veterans Day from Interlake Construction.' },
-    { id: 'thanksgiving', date: { nth: 4, weekday: 4, month: 11 }, before: 6, after: 1, theme: 'autumn', icon: '\ud83c\udf42',
-      text: 'Happy Thanksgiving! We’re grateful for our clients, crews, and community.' },
+    { id: 'holidays', start: '12-01', end: '12-31', decor: 'santa', label: 'Happy Holidays from Interlake Construction!' },
+    { id: 'newyear', start: '01-01', end: '01-07', decor: 'badge', icon: '🎉', label: 'Happy New Year from Interlake Construction!' },
+    { id: 'memorial', date: { last: 1, month: 5 }, before: 4, after: 0, decor: 'badge', icon: '🇺🇸', label: 'Honoring those who served this Memorial Day.' },
+    { id: 'july4', start: '07-01', end: '07-04', decor: 'badge', icon: '🇺🇸', label: 'Happy Independence Day!' },
+    { id: 'labor', date: { nth: 1, weekday: 1, month: 9 }, before: 4, after: 0, decor: 'badge', icon: '🛠️', label: 'Happy Labor Day!' },
+    { id: 'veterans', start: '11-08', end: '11-11', decor: 'badge', icon: '🇺🇸', label: 'Thank you to all who have served. Happy Veterans Day.' },
+    { id: 'thanksgiving', date: { nth: 4, weekday: 4, month: 11 }, before: 6, after: 1, decor: 'badge', icon: '🍂', label: 'Happy Thanksgiving from Interlake Construction!' },
   ];
 
   const now = new Date(), y = now.getFullYear();
@@ -29,7 +24,6 @@
     d.setDate(d.getDate() + 7 * (r.nth - 1)); return d;
   };
   const add = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
-
   const ev = EVENTS.find((e) => {
     let s, en;
     if (e.date) { const d = rule(e.date); s = add(d, -(e.before || 0)); en = add(d, e.after || 0); }
@@ -37,19 +31,26 @@
     return today >= s && today <= en;
   });
   if (!ev) return;
-  const key = 'hb-closed-' + ev.id + '-' + y;
-  try { if (sessionStorage.getItem(key)) return; } catch (_) {}
 
-  const bar = document.createElement('div');
-  bar.className = 'holiday-bar holiday-bar--' + (ev.theme || 'festive');
-  bar.setAttribute('role', 'region');
-  bar.setAttribute('aria-label', 'Announcement');
-  bar.innerHTML = '<div class="container"><span class="hb-icon" aria-hidden="true"></span><span class="hb-text"></span><span class="hb-icon" aria-hidden="true"></span><button type="button" aria-label="Close announcement">×</button></div>';
-  bar.querySelector('.hb-text').textContent = ev.text.replace('2026', String(y));
-  bar.querySelectorAll('.hb-icon').forEach((i) => { i.textContent = ev.icon || ''; });
-  bar.querySelector('button').addEventListener('click', () => {
-    bar.remove(); try { sessionStorage.setItem(key, '1'); } catch (_) {}
-  });
-  const top = document.querySelector('.topbar');
-  if (top) top.parentNode.insertBefore(bar, top); else document.body.prepend(bar);
+  const brand = document.querySelector('.site-header .brand');
+  const el = (cls, html) => { const d = document.createElement('span'); d.className = cls; d.setAttribute('aria-hidden', 'true'); d.innerHTML = html; return d; };
+  if (brand && ev.label) brand.title = ev.label;
+
+  if (ev.decor === 'santa') {
+    if (brand) brand.appendChild(el('deco-hat',
+      '<svg viewBox="0 0 64 52" width="64" height="52"><path d="M8 40 C14 18 30 4 48 6 C56 7 60 14 58 22 C54 16 46 14 40 18 C34 24 32 32 34 40 Z" fill="#c8102e"/>' +
+      '<path d="M40 18 C46 14 54 16 58 22" fill="none" stroke="#9e0b22" stroke-width="2" opacity=".5"/>' +
+      '<rect x="3" y="36" width="36" height="11" rx="5.5" fill="#fff" stroke="#e4e4e4"/>' +
+      '<circle cx="57" cy="24" r="6" fill="#fff" stroke="#e4e4e4"/></svg>'));
+    document.body.appendChild(el('deco-bow',
+      '<svg viewBox="0 0 90 90" width="90" height="90"><path d="M20 0 L90 70 L90 50 L40 0 Z" fill="#c8102e"/>' +
+      '<path d="M40 0 L90 50 L90 44 L46 0 Z" fill="#9e0b22" opacity=".35"/>' +
+      '<g transform="translate(58 30) rotate(45)"><path d="M0 0 C-18 -16 -30 -4 -20 6 C-14 11 -6 6 0 0 Z" fill="#d7181f"/>' +
+      '<path d="M0 0 C18 -16 30 -4 20 6 C14 11 6 6 0 0 Z" fill="#d7181f"/>' +
+      '<path d="M0 0 C-6 10 -10 18 -14 26 L-8 24 L-4 28 C-2 18 0 10 0 0 Z" fill="#b01218"/>' +
+      '<path d="M0 0 C6 10 10 18 14 26 L8 24 L4 28 C2 18 0 10 0 0 Z" fill="#b01218"/>' +
+      '<circle r="5" fill="#b01218"/></g></svg>'));
+  } else if (brand && ev.icon) {
+    const b = el('deco-badge', ''); b.textContent = ev.icon; brand.appendChild(b);
+  }
 })();

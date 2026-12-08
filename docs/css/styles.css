@@ -188,13 +188,11 @@ p{margin:0 0 1em}
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
 .reveal.in{opacity:1;transform:none}
 
-/* Holiday / event banner (js/holidays.js) */
-.holiday-bar{color:#fff;font-family:var(--font-head);font-weight:700;font-size:1rem;letter-spacing:.01em}
-.holiday-bar--festive{background:linear-gradient(90deg,#14532d,#1f6b3a 50%,#14532d)}
-.holiday-bar--patriotic{background:linear-gradient(90deg,#1e2a5a,#2b3d7d 50%,#1e2a5a)}
-.holiday-bar--autumn{background:linear-gradient(90deg,#7a2e0e,#a2471a 50%,#7a2e0e)}
-.holiday-bar .container{position:relative;display:flex;align-items:center;justify-content:center;gap:.75rem;padding:.7rem 2.5rem;text-align:center}
-.holiday-bar .hb-icon{font-size:1.15rem;line-height:1}
-.holiday-bar button{position:absolute;right:0;top:50%;transform:translateY(-50%);background:none;border:0;font-size:1.4rem;line-height:1;color:rgba(255,255,255,.75);cursor:pointer;padding:.25rem .5rem}
-.holiday-bar button:hover{color:#fff}
-@media (max-width:600px){.holiday-bar{font-size:.875rem}.holiday-bar .hb-icon+.hb-text+.hb-icon{display:none}}
+/* Seasonal decorations (js/holidays.js) */
+.brand{position:relative;display:inline-block}
+.deco-hat{position:absolute;top:-13px;left:-9px;width:36px;transform:rotate(-16deg);pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18))}
+.deco-hat svg{width:100%;height:auto;display:block}
+.deco-badge{position:absolute;top:-6px;right:-14px;font-size:1rem;line-height:1;pointer-events:none}
+.deco-bow{position:absolute;top:0;right:0;width:64px;z-index:70;pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
+.deco-bow svg{width:100%;height:auto;display:block}
+@media (max-width:600px){.deco-bow{width:44px}.deco-hat{width:28px;top:-10px;left:-7px}}
