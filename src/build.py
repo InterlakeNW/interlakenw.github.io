@@ -310,11 +310,27 @@ def build_residential():
          ("home-addition-exterior", "Home exterior renovation", "Exterior renovation"), ("deck-home-renovation", "Deck and home renovation", "Deck & renovation"),
          ("exterior-siding-renovation", "Exterior re-siding project", "Re-siding in progress")], "Residential")
 
+CHUTE_SECTION = """
+<section class="section section--alt" id="trash-chute"><div class="container">
+<div class="center"><span class="eyebrow">Multifamily &amp; senior living</span><h2>Trash &amp; Linen Chute and Compactor Services</h2>
+<p class="lead lead--wide">With our partner Fryer Noble Co., we keep trash and linen chutes and compactors clean, working and up to building and fire code.</p></div>
+<div class="grid grid-3" style="margin-top:2.5rem">
+<div class="value reveal"><h3>Chute &amp; Compactor Services</h3><p>Everything your chute system needs, from routine service to emergency repairs.</p><ul class="checklist">
+<li>Repairs &amp; parts</li><li>Maintenance</li><li>Cleaning &amp; preventative maintenance</li><li>Clog removal</li><li>Building &amp; fire code compliance</li><li>Fire &amp; smoke damage mitigation</li></ul></div>
+<div class="value reveal"><h3>Cleaning &amp; PM Service</h3><p>We power wash, clean, sanitize, deodorize, lubricate, adjust and inspect:</p><ul class="checklist">
+<li>All floors of the chute</li><li>Trash rooms</li><li>Chute sections</li><li>Discharge doors &amp; surrounding areas</li><li>Intake doors &amp; throats</li><li>Hardware &amp; compactors</li></ul>
+<p>After cleaning, you get a full inspection report and an estimate for any repairs needed to bring the system up to code.</p></div>
+<div class="value reveal"><h3>Why Routine Service Pays Off</h3><p>Regular cleaning and PM protect your building and your residents.</p><ul class="checklist">
+<li>Restores code compliance with UL-approved parts</li><li>Longer equipment life</li><li>Fewer breakdowns, lower repair costs and predictable budgets</li><li>Fewer clogs, odors, pests and fire hazards</li><li>Happier tenants and better retention</li><li>A cleaner, better-looking building</li></ul></div>
+</div>
+<div class="center" style="margin-top:2rem"><a class="btn btn--primary" href="contact.html">Request Chute Service</a></div>
+</div></section>"""
+
 def build_commercial():
     service_page("commercial.html", "Commercial Construction & Tenant Improvements",
         "Office build-outs, storefronts and tenant improvements delivered on schedule so you can open sooner.", "fitness-studio-tenant-improvement",
         "Tenant Improvement Contractor Seattle | Commercial Build-Outs | Interlake",
-        "Commercial tenant improvements, office build-outs, storefronts and ADA upgrades in Seattle, Bellevue, Everett, Tacoma and across the Puget Sound.",
+        "Commercial tenant improvements, office build-outs, ADA upgrades and trash chute cleaning and repair in Seattle and across the Puget Sound.",
         "We help business owners, landlords and property managers turn raw or outdated space into a finished, code-compliant space — with minimal downtime and clear communication throughout.",
         [("Tenant Improvements", "Shell and second-generation space built out to your layout and brand.", ["Office build-outs", "Retail & storefronts", "Fitness & studio spaces", "Demising walls"]),
          ("Interiors & Systems", "Every trade coordinated under one contractor.", ["Framing & drywall", "Mechanical & electrical", "Insulation & paint", "High-traffic flooring"]),
@@ -322,7 +338,8 @@ def build_commercial():
         [("What is a tenant improvement (TI)?", "A tenant improvement is the build-out or renovation of commercial space to fit a specific tenant — walls, finishes, lighting, restrooms and systems."),
          ("Can you work around our business hours?", "Yes. We can schedule phased or after-hours work to keep your business running."),
          ("Do you work with landlords and property managers?", "Yes — we're a preferred vendor for Greystar property management, and we regularly coordinate with owners, property managers and tenants on the same project."),
-         ("Do you handle ADA upgrades?", "Yes, including ramps, accessible restrooms and other accessibility improvements.")],
+         ("Do you handle ADA upgrades?", "Yes, including ramps, accessible restrooms and other accessibility improvements."),
+         ("Do you service trash and linen chutes?", "Yes. Together with Fryer Noble Co. we clean, maintain and repair trash and linen chutes and compactors for apartment and senior living buildings, including clog removal and building and fire code compliance.")],
         [("fitness-studio-tenant-improvement", "Fitness studio TI", "Fitness studio build-out"),
          ("fitness-studio-interior-buildout", "Fitness studio interior build-out with mirrored wall, ballet barre and large storefront windows", "Fitness studio interior"),
          ("commercial-reception-desk", "Commercial reception desk with wood-grain front and accessible entry railing", "Reception desk"),
@@ -333,7 +350,7 @@ def build_commercial():
          ("multifamily-framing", "Multifamily framing", "Framing & sheathing")], "Commercial",
         callout=f'<section class="vendor-band"><div class="container"><div><span class="eyebrow">Preferred vendor</span>'
                 f'<h2>A Greystar preferred vendor</h2><p>Approved to work on Greystar-managed properties — tenant improvements, repairs and reconstruction for property managers who need it done right and on schedule.</p></div>'
-                f'<a class="btn btn--primary" href="contact.html">Request a Bid</a></div></section>')
+                f'<a class="btn btn--primary" href="contact.html">Request a Bid</a></div></section>' + CHUTE_SECTION)
 
 def build_restoration():
     service_page("restoration.html", "Water, Fire & Mold Damage Reconstruction",
@@ -444,7 +461,7 @@ def build_contact():
   </div>
   <div><label for="type">Project type</label><select id="type" name="project_type">
     <option value="">Select one…</option><option>Kitchen remodel</option><option>Bathroom remodel</option><option>Whole-home remodel / addition</option>
-    <option>ADU / DADU</option><option>Commercial tenant improvement</option><option>Water / fire / mold damage repair</option><option>Other</option></select></div>
+    <option>ADU / DADU</option><option>Commercial tenant improvement</option><option>Trash / linen chute or compactor service</option><option>Water / fire / mold damage repair</option><option>Other</option></select></div>
   <div><label for="details">Project details <span class="req">*</span></label><textarea id="details" name="details" required placeholder="What would you like done? Rough size, timeline, budget range, insurance claim, etc."></textarea></div>
   <div class="form-row">
     <div><label for="start">Desired start</label><input id="start" name="start_date" type="date"></div>
