@@ -43,13 +43,17 @@
       '<rect x="3" y="36" width="36" height="11" rx="5.5" fill="#fff" stroke="#e4e4e4"/>' +
       '<circle cx="57" cy="24" r="6" fill="#fff" stroke="#e4e4e4"/></svg>'));
     document.body.appendChild(el('deco-bow',
-      '<svg viewBox="0 0 90 90" width="90" height="90"><path d="M20 0 L90 70 L90 50 L40 0 Z" fill="#c8102e"/>' +
-      '<path d="M40 0 L90 50 L90 44 L46 0 Z" fill="#9e0b22" opacity=".35"/>' +
-      '<g transform="translate(58 30) rotate(45)"><path d="M0 0 C-18 -16 -30 -4 -20 6 C-14 11 -6 6 0 0 Z" fill="#d7181f"/>' +
-      '<path d="M0 0 C18 -16 30 -4 20 6 C14 11 6 6 0 0 Z" fill="#d7181f"/>' +
-      '<path d="M0 0 C-6 10 -10 18 -14 26 L-8 24 L-4 28 C-2 18 0 10 0 0 Z" fill="#b01218"/>' +
-      '<path d="M0 0 C6 10 10 18 14 26 L8 24 L4 28 C2 18 0 10 0 0 Z" fill="#b01218"/>' +
-      '<circle r="5" fill="#b01218"/></g></svg>'));
+      '<svg viewBox="0 0 140 140" width="140" height="140">' +
+      '<path d="M34 0 H62 L140 78 V106 Z" fill="#c8102e"/>' +
+      '<path d="M44 0 H50 L140 90 V96 Z" fill="#ffffff" opacity=".22"/>' +
+      '<g transform="translate(88 52) rotate(45)">' +
+      '<path d="M0 0 C-10 -30 -46 -34 -44 -8 C-42 12 -14 8 0 0 Z" fill="#d7181f"/>' +
+      '<path d="M0 0 C10 -30 46 -34 44 -8 C42 12 14 8 0 0 Z" fill="#d7181f"/>' +
+      '<path d="M-6 -4 C-14 -20 -34 -24 -36 -10" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M6 -4 C14 -20 34 -24 36 -10" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M-3 4 L-22 40 L-14 37 L-10 46 L4 6 Z" fill="#a50f1d"/>' +
+      '<path d="M3 4 L22 40 L14 37 L10 46 L-4 6 Z" fill="#b01218"/>' +
+      '<ellipse rx="9" ry="8" fill="#b01218"/><ellipse rx="5" ry="4" cy="-1" fill="#d7181f"/></g></svg>'));
   } else if (brand && ev.icon) {
     const b = el('deco-badge', ''); b.textContent = ev.icon; brand.appendChild(b);
   }
