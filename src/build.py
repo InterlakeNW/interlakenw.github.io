@@ -202,7 +202,7 @@ def build_home():
          "Rebuilding after water, fire and mold damage — from drywall and flooring to full kitchen and bath rebuilds."),
     ]
     c = "".join(f'<article class="card reveal"><a href="{h}" tabindex="-1" aria-hidden="true">{pic(img, alt, "(max-width:900px) 100vw, 33vw", w=800, h=600)}</a><div class="card-body"><h3><a href="{h}" style="color:inherit;text-decoration:none">{t}</a></h3><p>{d}</p><a class="card-link" href="{h}">Learn more<span class="hidden"> about {t}</span></a></div></article>' for h, img, alt, t, d in cards)
-    body = f"""<section class="hero"><picture>{pic("kitchen-slab-backsplash-hero", "Kitchen remodel by Interlake Construction with stone slab backsplash, stainless hood and large island", eager=True, cls="hero-kitchen", w=1080, h=1918)}</picture>
+    body = f"""<section class="hero"><picture>{pic("fitness-studio-commercial-hero", "Fitness studio tenant improvement by Interlake Construction with tall storefront windows and mirrored wall", eager=True, w=1600, h=1067)}</picture>
 <div class="container">
   <span class="eyebrow">Puget Sound General Contractor</span>
   <h1>Transforming Spaces, Restoring Confidence</h1>
