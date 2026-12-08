@@ -322,7 +322,12 @@ def build_commercial():
          ("Can you work around our business hours?", "Yes. We can schedule phased or after-hours work to keep your business running."),
          ("Do you work with landlords and property managers?", "Yes — we're a preferred vendor for Greystar property management, and we regularly coordinate with owners, property managers and tenants on the same project."),
          ("Do you handle ADA upgrades?", "Yes, including ramps, accessible restrooms and other accessibility improvements.")],
-        [("fitness-studio-tenant-improvement", "Fitness studio TI", "Fitness studio build-out"), ("commercial-storefront-buildout", "Storefront build-out", "Storefront build-out"),
+        [("fitness-studio-tenant-improvement", "Fitness studio TI", "Fitness studio build-out"),
+         ("fitness-studio-interior-buildout", "Fitness studio interior build-out with mirrored wall, ballet barre and large storefront windows", "Fitness studio interior"),
+         ("commercial-reception-desk", "Commercial reception desk with wood-grain front and accessible entry railing", "Reception desk"),
+         ("commercial-lobby-buildout", "Commercial lobby build-out with custom cubby shelving and slat wall", "Lobby build-out"),
+         ("commercial-restroom-renovation", "Accessible commercial restroom with LED-backlit mirrors, 3D wall tile and roll-in showers", "Accessible restroom & showers"),
+         ("commercial-storefront-buildout", "Storefront build-out", "Storefront build-out"),
          ("office-stone-feature-wall", "Office stone feature wall", "Office feature wall"), ("multifamily-building", "Multifamily building", "Multifamily"),
          ("multifamily-framing", "Multifamily framing", "Framing & sheathing")], "Commercial",
         callout=f'<section class="vendor-band"><div class="container"><div><span class="eyebrow">Preferred vendor</span>'
