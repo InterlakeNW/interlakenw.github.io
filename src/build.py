@@ -208,7 +208,7 @@ def build_home():
   <h1>Transforming Spaces, Restoring Confidence</h1>
   <p>Your trusted partner for remodeling, tenant improvements and restoration <span class="keep-line">— serving homes and businesses throughout Seattle and the surrounding areas.</span></p>
   <div class="btn-row"><a class="btn btn--primary" href="contact.html">Get a Free Estimate</a><a class="btn btn--ghost" href="projects.html">See Our Work</a></div>
-  <div class="hero-badges"><span>Licensed &amp; insured</span><span>Residential &amp; commercial</span><span>Free estimates</span></div>
+  <div class="hero-badges"><span>Licensed &amp; insured</span><span>Residential &amp; commercial</span><span>Free estimates</span><span>Greystar preferred vendor</span></div>
 </div></section>
 
 <section class="section"><div class="container">
@@ -320,7 +320,7 @@ def build_commercial():
          ("Accessibility & Upgrades", "Keep your space safe, compliant and welcoming.", ["ADA ramps", "Accessible restrooms", "Code upgrades", "Facility repairs"])],
         [("What is a tenant improvement (TI)?", "A tenant improvement is the build-out or renovation of commercial space to fit a specific tenant — walls, finishes, lighting, restrooms and systems."),
          ("Can you work around our business hours?", "Yes. We can schedule phased or after-hours work to keep your business running."),
-         ("Do you work with landlords and property managers?", "Yes — we regularly coordinate with owners, property managers and tenants on the same project."),
+         ("Do you work with landlords and property managers?", "Yes — we're a preferred vendor for Greystar property management, and we regularly coordinate with owners, property managers and tenants on the same project."),
          ("Do you handle ADA upgrades?", "Yes, including ramps, accessible restrooms and other accessibility improvements.")],
         [("fitness-studio-tenant-improvement", "Fitness studio TI", "Fitness studio build-out"), ("commercial-storefront-buildout", "Storefront build-out", "Storefront build-out"),
          ("office-stone-feature-wall", "Office stone feature wall", "Office feature wall"), ("multifamily-building", "Multifamily building", "Multifamily"),
@@ -397,7 +397,8 @@ def build_about():
 <div><span class="eyebrow">Who we are</span><h2>Craftsmanship and customer service, every time</h2>
 <p>At Interlake Construction LLC, we pride ourselves on delivering exceptional craftsmanship and unparalleled customer service. Whether you're renovating your home, upgrading your commercial space or restoring a property after damage, our team is here to make the process simple.</p>
 <p>We handle residential remodels, commercial tenant improvements and reconstruction throughout Seattle and the surrounding areas — coordinating every trade so you have one point of contact and one clear schedule.</p>
-<ul class="contact-info"><li>{ICON['shield']}<div><strong>Licensed, bonded &amp; insured</strong>Washington contractor license {BIZ['license']}</div></li></ul></div>
+<ul class="contact-info"><li>{ICON['shield']}<div><strong>Licensed, bonded &amp; insured</strong>Washington contractor license {BIZ['license']}</div></li>
+<li>{ICON['shield']}<div><strong>Greystar preferred vendor</strong>Approved vendor for Greystar property management</div></li></ul></div>
 <div>{pic("office-stone-feature-wall", "Interlake technician installing a stone feature wall", "(max-width:900px) 100vw, 50vw", cls="rounded-img", w=1200, h=1600)}</div>
 </div></section>
 <section class="section section--alt"><div class="container">
