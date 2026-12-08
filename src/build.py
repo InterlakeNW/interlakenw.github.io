@@ -59,6 +59,7 @@ def header(current):
             items.append(f'<li><a href="{href}"{cur}>{label}</a></li>')
     items.append('<li><a class="btn btn--blue" href="contact.html">Free Estimate</a></li>')
     return f"""<a class="skip-link" href="#main">Skip to content</a>
+<div class="promo-bar">Free Popcorn</div>
 <div class="topbar"><div class="container">
   <span class="hide-sm">Licensed &amp; insured general contractor · WA Lic. {BIZ['license']}</span>
   <span>Serving Seattle &amp; surrounding areas · <a href="tel:{BIZ['tel']}">{BIZ['phone']}</a></span>

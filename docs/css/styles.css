@@ -40,6 +40,7 @@ p{margin:0 0 1em}
 .btn-row{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem}
 
 /* Top bar + header */
+.promo-bar{background:#d7181f;color:#fff;text-align:center;font-weight:700;font-size:.95rem;padding:.45rem 1rem}
 .topbar{background:var(--ink);color:#ddd;font-size:.875rem}
 .topbar .container{display:flex;justify-content:space-between;gap:1rem;padding:.45rem 0;flex-wrap:wrap}
 .topbar a{color:#fff;text-decoration:none;font-weight:600}
