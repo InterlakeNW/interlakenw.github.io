@@ -67,7 +67,7 @@ def header(current):
     return f"""<a class="skip-link" href="#main">Skip to content</a>
 <div class="topbar"><div class="container">
   <span class="hide-sm">Licensed &amp; insured general contractor · WA Lic. {BIZ['license']}</span>
-  <span>Serving Seattle &amp; surrounding areas · <a href="tel:{BIZ['tel']}">{BIZ['phone']}</a></span>
+  <span class="topbar-right"><span class="nowrap">Serving Greater Seattle</span> · <a class="nowrap" href="tel:{BIZ['tel']}">{BIZ['phone']}</a></span>
 </div></div>
 <header class="site-header"><div class="container">
   <a class="brand" href="index.html" aria-label="{BIZ['short']} home"><img src="img/logo.webp" alt="{BIZ['short']}" width="480" height="377"></a>
@@ -78,26 +78,26 @@ def header(current):
 def footer():
     svc = "".join(f'<li><a href="{h}">{l}</a></li>' for h, l in SUB)
     return f"""<section class="cta-band"><div class="container">
-  <div><h2>Ready to start your project?</h2><p>Free, no-pressure estimates throughout Seattle and the surrounding areas.</p></div>
+  <div><h2>Ready to start your project?</h2><p>Free, no-pressure estimates throughout Greater Seattle.</p></div>
   <div class="btn-row" style="margin:0"><a class="btn btn--white" href="contact.html">Get a Free Estimate</a><a class="btn btn--ghost" href="tel:{BIZ['tel']}">Call {BIZ['phone']}</a></div>
 </div></section>
 <footer class="site-footer"><div class="container">
   <div class="footer-grid">
-    <div><a class="footer-logo" href="index.html"><img src="img/logo-white.webp" alt="{BIZ['short']}" width="480" height="377" loading="lazy"></a>
+    <div class="footer-brand"><a class="footer-logo" href="index.html"><img src="img/logo-white.webp" alt="{BIZ['short']}" width="480" height="377" loading="lazy"></a>
       <p>Remodeling, tenant improvements and restoration for homes and businesses across the Puget Sound.</p></div>
     <div><h3>Services</h3><ul>{svc}<li><a href="services.html">All Services</a></li></ul></div>
     <div><h3>Company</h3><ul><li><a href="about.html">About</a></li><li><a href="projects.html">Projects</a></li><li><a href="service-areas.html">Service Areas</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-    <div><h3>Contact</h3><ul>
+    <div class="footer-contact"><h3>Contact</h3><ul>
       <li><a href="tel:{BIZ['tel']}">{BIZ['phone']}</a></li>
       <li><a href="mailto:{BIZ['email']}">{BIZ['email']}</a></li>
-      <li>{BIZ['street']}<br>{BIZ['city']}, {BIZ['state']} {BIZ['zip']}</li>
+      <li><address>{BIZ['street']}<br>{BIZ['city']}, {BIZ['state']} {BIZ['zip']}</address></li>
       <li>WA Contractor Lic. {BIZ['license']}</li></ul></div>
   </div>
-  <div class="footer-bottom"><span>© <span id="yr">{datetime.date.today().year}</span> {BIZ['name']}. All rights reserved.</span><span>Licensed, bonded &amp; insured in Washington State</span></div>
+  <div class="footer-bottom"><span class="nowrap">© <span id="yr">{datetime.date.today().year}</span> {BIZ['name']}</span><span class="nowrap">Licensed, bonded &amp; insured in WA</span></div>
 </div></footer>
 <div class="call-bar"><a href="tel:{BIZ['tel']}">Call Now</a><a href="contact.html">Free Estimate</a></div>
 <script src="js/main.js" defer></script>
-<script src="js/holidays.js?v=20261207j" defer></script>"""
+<script src="js/holidays.js?v=20261207l" defer></script>"""
 
 def org_schema():
     return {
@@ -145,7 +145,7 @@ def page(file, title, desc, body, current=None, schema=None, crumbs=None, og_img
 <link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261207j">
+<link rel="stylesheet" href="css/styles.css?v=20261207l">
 {ld}
 </head>
 <body>
@@ -162,7 +162,7 @@ def page(file, title, desc, body, current=None, schema=None, crumbs=None, og_img
     return canonical
 
 def page_hero(h1, sub, img, crumbs):
-    bc = " / ".join(f'<a href="{u or "index.html"}">{n}</a>' for n, u in crumbs[:-1]) + f" / {crumbs[-1][0]}"
+    bc = "<ol>" + "".join(f'<li><a href="{u or "index.html"}">{n}</a></li>' for n, u in crumbs[:-1]) + f'<li aria-current="page">{crumbs[-1][0]}</li></ol>'
     return f"""<section class="page-hero"><picture>{pic(img, "", eager=True)}</picture><div class="container">
 <nav class="breadcrumb" aria-label="Breadcrumb">{bc}</nav><h1>{h1}</h1><p>{sub}</p>
 <div class="btn-row"><a class="btn btn--primary" href="contact.html">Get a Free Estimate</a><a class="btn btn--ghost" href="tel:{BIZ['tel']}">Call {BIZ['phone']}</a></div>
@@ -206,7 +206,7 @@ def build_home():
 <div class="container">
   <span class="eyebrow">Puget Sound General Contractor</span>
   <h1>Transforming Spaces, Restoring Confidence</h1>
-  <p>Your trusted partner for remodeling, tenant improvements and restoration — serving homes and businesses throughout Seattle and the surrounding areas.</p>
+  <p>Your trusted partner for remodeling, tenant improvements and restoration <span class="keep-line">— serving homes and businesses throughout Seattle and the surrounding areas.</span></p>
   <div class="btn-row"><a class="btn btn--primary" href="contact.html">Get a Free Estimate</a><a class="btn btn--ghost" href="projects.html">See Our Work</a></div>
   <div class="hero-badges"><span>Licensed &amp; insured</span><span>Residential &amp; commercial</span><span>Free estimates</span></div>
 </div></section>
@@ -239,7 +239,7 @@ def build_home():
 {testimonials_html()}
 
 <section class="section"><div class="container grid grid-2">
-<div><span class="eyebrow">Service area</span><h2>All of Seattle &amp; the surrounding areas</h2>
+<div><span class="eyebrow">Service area</span><h2>Greater Seattle &amp; the Puget Sound</h2>
 <p class="lead">Based in Seattle, we serve every Seattle neighborhood and the communities around it — including Shoreline, Bellevue, Redmond, Kirkland, Renton, Lynnwood, Everett, Kent and beyond.</p>
 <a class="btn btn--outline" href="service-areas.html">See all service areas</a></div>
 <div>{pic("multifamily-framing", "Multifamily building framing and sheathing in progress", "(max-width:900px) 100vw, 50vw", cls="rounded-img", w=1200, h=1600)}</div>
@@ -373,11 +373,11 @@ def build_projects():
 # ---------------------------------------------------------------- AREAS
 def build_areas():
     regions = "".join(f'<div class="region"><h3>{r}</h3><ul class="area-list">{"".join(f"<li>{c}</li>" for c in cs)}</ul></div>' for r, cs in REGIONS.items())
-    body = page_hero("Service Areas: Seattle &amp; Surrounding Areas",
+    body = page_hero("Serving Greater Seattle &amp; the Puget Sound",
                      "Remodeling, tenant improvements and reconstruction for homes and businesses across Seattle and the greater Puget Sound.",
                      "multifamily-framing", [("Home", "index.html"), ("Service Areas", "")]) + f"""
 <section class="section"><div class="container">
-<p class="lead">Interlake Construction is based in Seattle and serves homeowners, businesses and property managers in every Seattle neighborhood and throughout the surrounding areas — north, south and across the lake on the Eastside. Don't see your city? <a href="contact.html">Ask us</a> — if it's in the area, we likely serve it.</p>
+<p class="lead lead--wide">Based in Seattle, we serve homeowners, businesses and property managers in every Seattle neighborhood and the communities around it — north, south and across the lake on the Eastside. <span class="nowrap">Don't see your city? <a href="contact.html">Just ask.</a></span></p>
 {regions}
 </div></section>
 <section class="section section--alt"><div class="container grid grid-3">
