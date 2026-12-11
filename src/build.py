@@ -84,7 +84,7 @@ def footer():
 <footer class="site-footer"><div class="container">
   <div class="footer-grid">
     <div class="footer-brand"><a class="footer-logo" href="index.html"><img src="img/logo-white.webp" alt="{BIZ['short']}" width="480" height="377" loading="lazy"></a>
-      <p>Remodeling, tenant improvements and restoration for homes and businesses across the Puget Sound.</p></div>
+      <p>Remodeling, ADUs &amp; DADUs, tenant improvements and restoration for homes and businesses across the Puget Sound.</p></div>
     <div><h3>Services</h3><ul>{svc}<li><a href="services.html">All Services</a></li></ul></div>
     <div><h3>Company</h3><ul><li><a href="about.html">About</a></li><li><a href="projects.html">Projects</a></li><li><a href="service-areas.html">Service Areas</a></li><li><a href="contact.html">Contact</a></li></ul></div>
     <div class="footer-contact"><h3>Contact</h3><ul>
@@ -208,12 +208,12 @@ def build_home():
   <h1>Transforming Spaces, Restoring Confidence</h1>
   <p>Your trusted partner for remodeling, tenant improvements and restoration <span class="keep-line">— serving homes and businesses throughout Seattle and the surrounding areas.</span></p>
   <div class="btn-row"><a class="btn btn--primary" href="contact.html">Get a Free Estimate</a><a class="btn btn--ghost" href="projects.html">See Our Work</a></div>
-  <div class="hero-badges"><span>Licensed &amp; insured</span><span>Residential &amp; commercial</span><span>Free estimates</span><span>Greystar preferred vendor</span></div>
+  <div class="hero-badges"><span>Licensed &amp; insured</span><span>Residential &amp; commercial</span><span>ADUs &amp; DADUs</span><span>Free estimates</span><span>Greystar preferred vendor</span></div>
 </div></section>
 
 <section class="section"><div class="container">
 <div class="center"><span class="eyebrow">What we do</span><h2>Construction services built around you</h2>
-<p class="lead">At Interlake Construction LLC, we pride ourselves on delivering exceptional craftsmanship and unparalleled customer service — whether we're renovating your home, upgrading your commercial space or restoring a property after damage.</p></div>
+<p class="lead">At Interlake Construction LLC, we pride ourselves on delivering exceptional craftsmanship and unparalleled customer service — whether we're renovating your home, building an ADU or DADU, upgrading your commercial space or restoring a property after damage.</p></div>
 <div class="grid grid-3" style="margin-top:2.5rem">{c}</div>
 </div></section>
 
@@ -245,7 +245,7 @@ def build_home():
 <div>{pic("multifamily-framing", "Multifamily building framing and sheathing in progress", "(max-width:900px) 100vw, 50vw", cls="rounded-img", w=1200, h=1600)}</div>
 </div></section>"""
     page("index.html", "Interlake Construction | Remodeling & Restoration Contractor, Seattle WA",
-         "Seattle general contractor for home remodeling, commercial tenant improvements and water/fire damage reconstruction. Serving Seattle &amp; surrounding areas. Free estimates: (206) 659-5021.",
+         "Seattle general contractor for home remodeling, ADUs &amp; DADUs, commercial tenant improvements and water/fire damage reconstruction. Serving Seattle &amp; surrounding areas. Free estimates: (206) 659-5021.",
          body)
 
 # ---------------------------------------------------------------- SERVICES HUB
@@ -263,13 +263,22 @@ def build_services():
         li = "".join(f"<li>{x}</li>" for x in items)
         imgcol = f'<div>{pic(img, alt, "(max-width:900px) 100vw, 50vw", cls="rounded-img")}</div>'
         txt = f'<div><span class="eyebrow">{eb}</span><h2>{t}</h2><ul class="checklist cols-2">{li}</ul><div class="btn-row"><a class="btn btn--primary" href="{h}">{eb} services</a></div></div>'
-        sec += f'<section class="section{" section--alt" if i % 2 else ""}" id="{eb.lower()}"><div class="container grid grid-2">{imgcol + txt if i % 2 == 0 else txt + imgcol}</div></section>'
+        j = i + 1 if i else 0  # position after the ADU section is inserted
+        sec += f'<section class="section{" section--alt" if j % 2 else ""}" id="{eb.lower()}"><div class="container grid grid-2">{imgcol + txt if j % 2 == 0 else txt + imgcol}</div></section>'
+        if i == 0:
+            sec += f'''<section class="section section--alt" id="adu"><div class="container grid grid-2">
+<div><span class="eyebrow">ADUs &amp; DADUs</span><h2>Backyard cottages &amp; in-law units</h2>
+<p>We permit and build attached ADUs (accessory dwelling units) and detached DADUs (backyard cottages) — from foundation and framing through finishes and final inspection.</p>
+<ul class="checklist cols-2"><li>Detached backyard cottages (DADUs)</li><li>Attached &amp; basement ADUs</li><li>Garage conversions</li><li>Permits &amp; inspections handled</li><li>Utilities: plumbing, electrical &amp; HVAC</li><li>Rental units &amp; family suites</li></ul>
+<div class="btn-row"><a class="btn btn--primary" href="contact.html">Get an ADU estimate</a><a class="btn btn--outline" href="residential.html">Residential services</a></div></div>
+<div>{pic("home-addition-exterior", "Two-story home exterior after renovation", "(max-width:900px) 100vw, 50vw", cls="rounded-img")}</div>
+</div></section>'''
     crumbs = [("Home", ""), ("Services", "services")]
     body = page_hero("Comprehensive Construction Services Tailored to Your Needs",
-                     "Residential, commercial and reconstruction services — new builds, upgrades and repairs after damage.",
+                     "Residential remodels, ADUs &amp; DADUs, commercial and reconstruction services — new builds, upgrades and repairs after damage.",
                      "multifamily-building", [("Home", "index.html"), ("Services", "")]) + sec
     page("services.html", "Construction Services | Residential, Commercial & Restoration | Interlake",
-         "Full-service general contractor: home remodels, ADUs, commercial tenant improvements and water, fire & mold damage reconstruction across the Puget Sound.",
+         "Full-service general contractor: home remodels, ADUs &amp; DADUs, commercial tenant improvements and water, fire & mold damage reconstruction across the Puget Sound.",
          body, crumbs=crumbs)
 
 def service_page(file, h1, sub, hero, title, desc, intro, sections, faqs, gallery, name, callout=""):
@@ -294,7 +303,7 @@ def service_page(file, h1, sub, hero, title, desc, intro, sections, faqs, galler
 
 def build_residential():
     service_page("residential.html", "Residential Remodeling & Home Renovation",
-        "Kitchens, bathrooms, whole-home remodels and ADUs across Seattle and the Puget Sound.", "kitchen-remodel",
+        "Kitchens, bathrooms, whole-home remodels, ADUs and DADUs across Seattle and the Puget Sound.", "kitchen-remodel",
         "Home Remodeling Contractor Seattle | Kitchens, Baths & ADUs | Interlake",
         "Kitchen and bathroom remodels, whole-home renovations and ADU/DADU construction in Seattle and surrounding areas. Licensed WA contractor. Free estimates.",
         "Whether you're updating one room or reimagining your whole home, our team handles every trade under one roof — so you get one point of contact, a clear schedule and work that's done right the first time.",
@@ -400,14 +409,14 @@ def build_projects():
 def build_areas():
     regions = "".join(f'<div class="region"><h3>{r}</h3><ul class="area-list">{"".join(f"<li>{c}</li>" for c in cs)}</ul></div>' for r, cs in REGIONS.items())
     body = page_hero("Serving Greater Seattle &amp; the Puget Sound",
-                     "Remodeling, tenant improvements and reconstruction for homes and businesses across Seattle and the greater Puget Sound.",
+                     "Remodeling, ADUs &amp; DADUs, tenant improvements and reconstruction for homes and businesses across Seattle and the greater Puget Sound.",
                      "multifamily-framing", [("Home", "index.html"), ("Service Areas", "")]) + f"""
 <section class="section"><div class="container">
 <p class="lead lead--wide">Based in Seattle, we serve homeowners, businesses and property managers in every Seattle neighborhood and the communities around it — north, south and across the lake on the Eastside. <span class="nowrap">Don't see your city? <a href="contact.html">Just ask.</a></span></p>
 {regions}
 </div></section>
 <section class="section section--alt"><div class="container grid grid-3">
-<div class="value"><h3>Residential</h3><p>Kitchen, bath and whole-home remodels and ADUs in every community we serve.</p><a class="card-link" href="residential.html">Residential services</a></div>
+<div class="value"><h3>Residential</h3><p>Kitchen, bath and whole-home remodels, ADUs and DADUs in every community we serve.</p><a class="card-link" href="residential.html">Residential services</a></div>
 <div class="value"><h3>Commercial</h3><p>Tenant improvements and build-outs from Everett to Bellevue to Tacoma.</p><a class="card-link" href="commercial.html">Commercial services</a></div>
 <div class="value"><h3>Restoration</h3><p>Reconstruction after water, fire and mold damage across the Puget Sound.</p><a class="card-link" href="restoration.html">Restoration services</a></div>
 </div></section>"""
@@ -422,7 +431,7 @@ def build_about():
 <section class="section"><div class="container grid grid-2">
 <div><span class="eyebrow">Who we are</span><h2>Craftsmanship and customer service, every time</h2>
 <p>At Interlake Construction LLC, we pride ourselves on delivering exceptional craftsmanship and unparalleled customer service. Whether you're renovating your home, upgrading your commercial space or restoring a property after damage, our team is here to make the process simple.</p>
-<p>We handle residential remodels, commercial tenant improvements and reconstruction throughout Seattle and the surrounding areas — coordinating every trade so you have one point of contact and one clear schedule.</p>
+<p>We handle residential remodels, ADU and DADU construction, commercial tenant improvements and reconstruction throughout Seattle and the surrounding areas — coordinating every trade so you have one point of contact and one clear schedule.</p>
 <ul class="contact-info"><li>{ICON['shield']}<div><strong>Licensed, bonded &amp; insured</strong>Washington contractor license {BIZ['license']}</div></li>
 <li>{ICON['shield']}<div><strong>Greystar preferred vendor</strong>Approved vendor for Greystar property management</div></li></ul></div>
 <div>{pic("office-stone-feature-wall", "Interlake technician installing a stone feature wall", "(max-width:900px) 100vw, 50vw", cls="rounded-img", w=1200, h=1600)}</div>
