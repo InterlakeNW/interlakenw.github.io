@@ -51,8 +51,8 @@ def pic(name, alt, sizes="100vw", eager=False, cls="", w=1600, h=1200):
 
 NAV = [("index.html", "Home"), ("services.html", "Services"), ("projects.html", "Projects"),
        ("service-areas.html", "Service Areas"), ("about.html", "About")]
-SUB = [("residential.html", "Residential Remodeling"), ("services.html#adu", "ADUs &amp; DADUs"), ("commercial.html", "Commercial & Tenant Improvements"),
-       ("restoration.html", "Restoration & Reconstruction")]
+SUB = [("commercial.html", "Commercial & Tenant Improvements"), ("services.html#adu", "ADUs &amp; DADUs"),
+       ("residential.html", "Residential Remodeling"), ("restoration.html", "Restoration & Reconstruction")]
 
 def header(current):
     items = []
@@ -84,7 +84,7 @@ def footer():
 <footer class="site-footer"><div class="container">
   <div class="footer-grid">
     <div class="footer-brand"><a class="footer-logo" href="index.html"><img src="img/logo-white.webp" alt="{BIZ['short']}" width="480" height="377" loading="lazy"></a>
-      <p>Remodeling, ADUs &amp; DADUs, tenant improvements and restoration for homes and businesses across the Puget Sound.</p></div>
+      <p>Commercial tenant improvements, ADUs &amp; DADUs, remodeling and restoration for businesses and homes across the Puget Sound.</p></div>
     <div><h3>Services</h3><ul>{svc}<li><a href="services.html">All Services</a></li></ul></div>
     <div><h3>Company</h3><ul><li><a href="about.html">About</a></li><li><a href="projects.html">Projects</a></li><li><a href="service-areas.html">Service Areas</a></li><li><a href="contact.html">Contact</a></li></ul></div>
     <div class="footer-contact"><h3>Contact</h3><ul>
@@ -111,8 +111,8 @@ def org_schema():
         "priceRange": "$$",
         "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Construction services", "itemListElement": [
             {"@type": "Offer", "itemOffered": {"@type": "Service", "name": n}} for n in
-            ["Kitchen remodeling", "Bathroom remodeling", "Whole-home remodels", "ADU / DADU construction",
-             "Commercial tenant improvements", "Office build-outs", "Water damage reconstruction",
+            ["Commercial tenant improvements", "Office build-outs", "ADU / DADU construction",
+             "Kitchen remodeling", "Bathroom remodeling", "Whole-home remodels", "Water damage reconstruction",
              "Fire damage reconstruction", "Mold damage repair"]]},
         "identifier": {"@type": "PropertyValue", "name": "WA Contractor License", "value": BIZ["license"]},
     }
@@ -194,10 +194,10 @@ def service_schema(name, desc, url):
 # ---------------------------------------------------------------- HOME
 def build_home():
     cards = [
-        ("residential.html", "kitchen-remodel", "Modern kitchen remodel with island and gas range", "Residential Remodeling",
-         "Kitchens, bathrooms, whole-home remodels, additions and ADU/DADU builds — done right the first time."),
         ("commercial.html", "fitness-studio-tenant-improvement", "Fitness studio tenant improvement with LED lighting", "Commercial & Tenant Improvements",
          "Tenant improvements, office build-outs and property-management work — a Greystar preferred vendor."),
+        ("residential.html", "kitchen-remodel", "Modern kitchen remodel with island and gas range", "Residential Remodeling",
+         "Kitchens, bathrooms, whole-home remodels, additions and ADU/DADU builds — done right the first time."),
         ("restoration.html", "water-damage-demolition", "Water-damaged room opened up for reconstruction", "Restoration & Reconstruction",
          "Rebuilding after water, fire and mold damage — from drywall and flooring to full kitchen and bath rebuilds."),
     ]
@@ -206,14 +206,14 @@ def build_home():
 <div class="container">
   <span class="eyebrow">Puget Sound General Contractor</span>
   <h1>Transforming Spaces, Restoring Confidence</h1>
-  <p>Your trusted partner for remodeling, tenant improvements and restoration <span class="keep-line">— serving homes and businesses throughout Seattle and the surrounding areas.</span></p>
+  <p>Your trusted partner for commercial tenant improvements, remodeling and restoration <span class="keep-line">— serving businesses and homes throughout Seattle and the surrounding areas.</span></p>
   <div class="btn-row"><a class="btn btn--primary" href="contact.html">Get a Free Estimate</a><a class="btn btn--ghost" href="projects.html">See Our Work</a></div>
-  <div class="hero-badges"><span>Licensed &amp; insured</span><span>Residential &amp; commercial</span><span>ADUs &amp; DADUs</span><span>Free estimates</span><span>Greystar preferred vendor</span></div>
+  <div class="hero-badges"><span>Licensed &amp; insured</span><span>Commercial &amp; residential</span><span>ADUs &amp; DADUs</span><span>Free estimates</span><span>Greystar preferred vendor</span></div>
 </div></section>
 
 <section class="section"><div class="container">
 <div class="center"><span class="eyebrow">What we do</span><h2>Construction services built around you</h2>
-<p class="lead">At Interlake Construction LLC, we pride ourselves on delivering exceptional craftsmanship and unparalleled customer service — whether we're renovating your home, building an ADU or DADU, upgrading your commercial space or restoring a property after damage.</p></div>
+<p class="lead">At Interlake Construction LLC, we pride ourselves on delivering exceptional craftsmanship and unparalleled customer service — whether we're upgrading your commercial space, building an ADU or DADU, renovating your home or restoring a property after damage.</p></div>
 <div class="grid grid-3" style="margin-top:2.5rem">{c}</div>
 </div></section>
 
@@ -244,17 +244,17 @@ def build_home():
 <a class="btn btn--outline" href="service-areas.html">See all service areas</a></div>
 <div>{pic("multifamily-framing", "Multifamily building framing and sheathing in progress", "(max-width:900px) 100vw, 50vw", cls="rounded-img", w=1200, h=1600)}</div>
 </div></section>"""
-    page("index.html", "Interlake Construction | Remodeling & Restoration Contractor, Seattle WA",
-         "Seattle general contractor for home remodeling, ADUs &amp; DADUs, commercial tenant improvements and water/fire damage reconstruction. Serving Seattle &amp; surrounding areas. Free estimates: (206) 659-5021.",
+    page("index.html", "Interlake Construction | Commercial Contractor, Seattle WA",
+         "Seattle general contractor for commercial tenant improvements, ADUs &amp; DADUs, home remodeling and water/fire damage reconstruction. Serving Seattle &amp; surrounding areas. Free estimates: (206) 659-5021.",
          body)
 
 # ---------------------------------------------------------------- SERVICES HUB
 def build_services():
     rows = [
-        ("residential.html", "deck-home-renovation", "Home renovation with new deck", "Residential", "Remodeling for the way you live",
-         ["Custom homes & whole-home remodels", "Kitchen & bathroom remodels", "ADU / DADU construction", "Framing, drywall & finishing", "Flooring & tile", "Plumbing, electrical, HVAC & roofing"]),
         ("commercial.html", "commercial-storefront-buildout", "Commercial storefront build-out", "Commercial", "Spaces that work as hard as you do",
          ["Tenant improvements & build-outs", "Office & storefront construction", "Mechanical & electrical installs", "Insulation, drywall & paint", "High-traffic commercial flooring", "ADA ramps & accessibility upgrades"]),
+        ("residential.html", "deck-home-renovation", "Home renovation with new deck", "Residential", "Remodeling for the way you live",
+         ["Custom homes & whole-home remodels", "Kitchen & bathroom remodels", "ADU / DADU construction", "Framing, drywall & finishing", "Flooring & tile", "Plumbing, electrical, HVAC & roofing"]),
         ("restoration.html", "wall-reconstruction", "Wall opened to studs for reconstruction", "Reconstruction", "Rebuilding after water, fire & mold",
          ["Drywall, wall & ceiling rebuilds", "Flooring replacement", "Interior & exterior painting", "Custom cabinetry & trim", "Kitchen & bathroom rebuilds", "Full remodels after loss"]),
     ]
@@ -275,10 +275,10 @@ def build_services():
 </div></section>'''
     crumbs = [("Home", ""), ("Services", "services")]
     body = page_hero("Comprehensive Construction Services Tailored to Your Needs",
-                     "Residential remodels, ADUs &amp; DADUs, commercial and reconstruction services — new builds, upgrades and repairs after damage.",
+                     "Commercial tenant improvements, ADUs &amp; DADUs, residential remodels and reconstruction — new builds, upgrades and repairs after damage.",
                      "multifamily-building", [("Home", "index.html"), ("Services", "")]) + sec
-    page("services.html", "Construction Services | Residential, Commercial & Restoration | Interlake",
-         "Full-service general contractor: home remodels, ADUs &amp; DADUs, commercial tenant improvements and water, fire & mold damage reconstruction across the Puget Sound.",
+    page("services.html", "Construction Services | Commercial, Residential & Restoration | Interlake",
+         "Full-service general contractor: commercial tenant improvements, ADUs &amp; DADUs, home remodels and water, fire & mold damage reconstruction across the Puget Sound.",
          body, crumbs=crumbs)
 
 def service_page(file, h1, sub, hero, title, desc, intro, sections, faqs, gallery, name, callout=""):
@@ -380,44 +380,44 @@ def build_restoration():
 # ---------------------------------------------------------------- PROJECTS
 def build_projects():
     items = [
-        ("kitchen-remodel", "Open-concept kitchen remodel", "Kitchen Remodel", "residential"),
-        ("modern-staircase", "Open-riser staircase with cable railing", "Custom Staircase", "residential"),
-        ("home-addition-exterior", "Two-story home exterior", "Home Renovation", "residential"),
-        ("deck-home-renovation", "New deck and home renovation", "Deck & Renovation", "residential"),
-        ("exterior-siding-renovation", "House wrapped for new siding", "Exterior Re-Siding", "residential"),
         ("fitness-studio-tenant-improvement", "Fitness studio tenant improvement", "Fitness Studio TI", "commercial"),
         ("commercial-storefront-buildout", "Commercial storefront shell", "Storefront Build-Out", "commercial"),
         ("office-stone-feature-wall", "Stone feature wall in office", "Office Feature Wall", "commercial"),
         ("multifamily-building", "Completed multifamily building", "Multifamily Building", "commercial"),
         ("multifamily-framing", "Multifamily framing and sheathing", "Multifamily Framing", "commercial"),
+        ("kitchen-remodel", "Open-concept kitchen remodel", "Kitchen Remodel", "residential"),
+        ("modern-staircase", "Open-riser staircase with cable railing", "Custom Staircase", "residential"),
+        ("home-addition-exterior", "Two-story home exterior", "Home Renovation", "residential"),
+        ("deck-home-renovation", "New deck and home renovation", "Deck & Renovation", "residential"),
+        ("exterior-siding-renovation", "House wrapped for new siding", "Exterior Re-Siding", "residential"),
         ("water-damage-demolition", "Water damage tear-out", "Water Damage Repair", "restoration"),
         ("wall-reconstruction", "Wall opened for reconstruction", "Wall Reconstruction", "restoration"),
     ]
     g = "".join(f'<figure data-cat="{cat}">{pic(i, a, "(max-width:600px) 100vw, 33vw", w=800, h=600)}<figcaption>{t}<small>{cat.title()}</small></figcaption></figure>' for i, a, t, cat in items)
-    body = page_hero("Our Projects", "A look at recent residential, commercial and restoration work across the Puget Sound.",
+    body = page_hero("Our Projects", "A look at recent commercial, residential and restoration work across the Puget Sound.",
                      "fitness-studio-tenant-improvement", [("Home", "index.html"), ("Projects", "")]) + f"""
 <section class="section"><div class="container">
 <div class="filters" role="group" aria-label="Filter projects">
-<button aria-pressed="true" data-filter="all">All</button><button aria-pressed="false" data-filter="residential">Residential</button>
-<button aria-pressed="false" data-filter="commercial">Commercial</button><button aria-pressed="false" data-filter="restoration">Restoration</button></div>
+<button aria-pressed="true" data-filter="all">All</button><button aria-pressed="false" data-filter="commercial">Commercial</button>
+<button aria-pressed="false" data-filter="residential">Residential</button><button aria-pressed="false" data-filter="restoration">Restoration</button></div>
 <div class="gallery" id="gallery">{g}</div></div></section>"""
-    page("projects.html", "Project Gallery | Remodels, Tenant Improvements & Restoration | Interlake",
-         "See recent kitchen remodels, home renovations, commercial tenant improvements and damage reconstruction by Interlake Construction in the Seattle area.",
+    page("projects.html", "Project Gallery | Tenant Improvements, Remodels & Restoration | Interlake",
+         "See recent commercial tenant improvements, kitchen remodels, home renovations and damage reconstruction by Interlake Construction in the Seattle area.",
          body, crumbs=[("Home", ""), ("Projects", "projects")])
 
 # ---------------------------------------------------------------- AREAS
 def build_areas():
     regions = "".join(f'<div class="region"><h3>{r}</h3><ul class="area-list">{"".join(f"<li>{c}</li>" for c in cs)}</ul></div>' for r, cs in REGIONS.items())
     body = page_hero("Serving Greater Seattle &amp; the Puget Sound",
-                     "Remodeling, ADUs &amp; DADUs, tenant improvements and reconstruction for homes and businesses across Seattle and the greater Puget Sound.",
+                     "Commercial tenant improvements, ADUs &amp; DADUs, remodeling and reconstruction for businesses and homes across Seattle and the greater Puget Sound.",
                      "multifamily-framing", [("Home", "index.html"), ("Service Areas", "")]) + f"""
 <section class="section"><div class="container">
-<p class="lead lead--wide">Based in Seattle, we serve homeowners, businesses and property managers in every Seattle neighborhood and the communities around it — north, south and across the lake on the Eastside. <span class="nowrap">Don't see your city? <a href="contact.html">Just ask.</a></span></p>
+<p class="lead lead--wide">Based in Seattle, we serve businesses, property managers and homeowners in every Seattle neighborhood and the communities around it — north, south and across the lake on the Eastside. <span class="nowrap">Don't see your city? <a href="contact.html">Just ask.</a></span></p>
 {regions}
 </div></section>
 <section class="section section--alt"><div class="container grid grid-3">
-<div class="value"><h3>Residential</h3><p>Kitchen, bath and whole-home remodels, ADUs and DADUs in every community we serve.</p><a class="card-link" href="residential.html">Residential services</a></div>
 <div class="value"><h3>Commercial</h3><p>Tenant improvements and build-outs from Everett to Bellevue to Tacoma.</p><a class="card-link" href="commercial.html">Commercial services</a></div>
+<div class="value"><h3>Residential</h3><p>Kitchen, bath and whole-home remodels, ADUs and DADUs in every community we serve.</p><a class="card-link" href="residential.html">Residential services</a></div>
 <div class="value"><h3>Restoration</h3><p>Reconstruction after water, fire and mold damage across the Puget Sound.</p><a class="card-link" href="restoration.html">Restoration services</a></div>
 </div></section>"""
     page("service-areas.html", "Service Areas | Seattle & Surrounding Areas | Interlake",
@@ -430,8 +430,8 @@ def build_about():
                      "modern-staircase", [("Home", "index.html"), ("About", "")]) + f"""
 <section class="section"><div class="container grid grid-2">
 <div><span class="eyebrow">Who we are</span><h2>Craftsmanship and customer service, every time</h2>
-<p>At Interlake Construction LLC, we pride ourselves on delivering exceptional craftsmanship and unparalleled customer service. Whether you're renovating your home, upgrading your commercial space or restoring a property after damage, our team is here to make the process simple.</p>
-<p>We handle residential remodels, ADU and DADU construction, commercial tenant improvements and reconstruction throughout Seattle and the surrounding areas — coordinating every trade so you have one point of contact and one clear schedule.</p>
+<p>At Interlake Construction LLC, we pride ourselves on delivering exceptional craftsmanship and unparalleled customer service. Whether you're upgrading your commercial space, renovating your home or restoring a property after damage, our team is here to make the process simple.</p>
+<p>We handle commercial tenant improvements, ADU and DADU construction, residential remodels and reconstruction throughout Seattle and the surrounding areas — coordinating every trade so you have one point of contact and one clear schedule.</p>
 <ul class="contact-info"><li>{ICON['shield']}<div><strong>Licensed, bonded &amp; insured</strong>Washington contractor license {BIZ['license']}</div></li>
 <li>{ICON['shield']}<div><strong>Greystar preferred vendor</strong>Approved vendor for Greystar property management</div></li></ul></div>
 <div>{pic("office-stone-feature-wall", "Interlake technician installing a stone feature wall", "(max-width:900px) 100vw, 50vw", cls="rounded-img", w=1200, h=1600)}</div>
@@ -445,7 +445,7 @@ def build_about():
 </div></div></section>
 {testimonials_html()}"""
     page("about.html", "About Us | Interlake Construction LLC, Seattle WA",
-         "Learn about Interlake Construction — a licensed Seattle general contractor focused on quality, trust and integrity in remodeling and restoration.",
+         "Learn about Interlake Construction — a licensed Seattle general contractor focused on quality, trust and integrity in commercial construction, remodeling and restoration.",
          body, crumbs=[("Home", ""), ("About", "about")])
 
 # ---------------------------------------------------------------- CONTACT
@@ -469,8 +469,8 @@ def build_contact():
     <div><label for="city">Project city</label><input id="city" name="city" autocomplete="address-level2" placeholder="e.g. Bellevue"></div>
   </div>
   <div><label for="type">Project type</label><select id="type" name="project_type">
-    <option value="">Select one…</option><option>Kitchen remodel</option><option>Bathroom remodel</option><option>Whole-home remodel / addition</option>
-    <option>ADU / DADU</option><option>Commercial tenant improvement</option><option>Trash / linen chute or compactor service</option><option>Water / fire / mold damage repair</option><option>Other</option></select></div>
+    <option value="">Select one…</option><option>Commercial tenant improvement</option><option>Trash / linen chute or compactor service</option><option>ADU / DADU</option>
+    <option>Kitchen remodel</option><option>Bathroom remodel</option><option>Whole-home remodel / addition</option><option>Water / fire / mold damage repair</option><option>Other</option></select></div>
   <div><label for="details">Project details <span class="req">*</span></label><textarea id="details" name="details" required placeholder="What would you like done? Rough size, timeline, budget range, insurance claim, etc."></textarea></div>
   <div class="form-row">
     <div><label for="start">Desired start</label><input id="start" name="start_date" type="date"></div>
@@ -489,7 +489,7 @@ def build_contact():
  src="https://maps.google.com/maps?q=4616+25th+Ave+NE,+Seattle,+WA+98105&amp;z=14&amp;output=embed"></iframe>
 </div></div></section>"""
     page("contact.html", "Contact Interlake Construction | Free Estimate | (206) 659-5021",
-         "Request a free estimate from Interlake Construction for remodeling, tenant improvements or damage reconstruction. Call (206) 659-5021.",
+         "Request a free estimate from Interlake Construction for commercial tenant improvements, remodeling or damage reconstruction. Call (206) 659-5021.",
          body, crumbs=[("Home", ""), ("Contact", "contact")])
 
 def build_misc():
@@ -512,7 +512,7 @@ def build_meta(urls):
 
 if __name__ == "__main__":
     for d in ("", "css", "js", "img"): os.makedirs(os.path.join(OUT, d), exist_ok=True)
-    build_home(); build_services(); build_residential(); build_commercial(); build_restoration()
+    build_home(); build_services(); build_commercial(); build_residential(); build_restoration()
     build_projects(); build_areas(); build_about(); build_contact(); build_misc()
-    build_meta([SITE + "/"] + [SITE + "/" + p for p in ["services", "residential", "commercial", "restoration", "projects", "service-areas", "about", "contact"]])
+    build_meta([SITE + "/"] + [SITE + "/" + p for p in ["services", "commercial", "residential", "restoration", "projects", "service-areas", "about", "contact"]])
     print("built")
