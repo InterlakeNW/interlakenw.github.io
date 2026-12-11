@@ -51,7 +51,7 @@ def pic(name, alt, sizes="100vw", eager=False, cls="", w=1600, h=1200):
 
 NAV = [("index.html", "Home"), ("services.html", "Services"), ("projects.html", "Projects"),
        ("service-areas.html", "Service Areas"), ("about.html", "About")]
-SUB = [("residential.html", "Residential Remodeling"), ("commercial.html", "Commercial & Tenant Improvements"),
+SUB = [("residential.html", "Residential Remodeling"), ("services.html#adu", "ADUs &amp; DADUs"), ("commercial.html", "Commercial & Tenant Improvements"),
        ("restoration.html", "Restoration & Reconstruction")]
 
 def header(current):
